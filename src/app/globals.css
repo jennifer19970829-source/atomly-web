@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================
+   Atomly Global Styles
+   ==========================================
+   Locked design direction (2026-04-25):
+   - White bg, black text, indigo accent
+   - System sans-serif
+   - Linear/Notion/Substack-level minimalist
+   ========================================== */
+
+:root {
+  --color-black: #0A0A0A;
+  --color-grey-1: #525252;
+  --color-grey-2: #737373;
+  --color-grey-3: #D4D4D4;
+  --color-grey-4: #F5F5F5;
+  --color-indigo: #4F46E5;
+  --color-indigo-light: #EEF0FF;
+  --color-indigo-dark: #3730A3;
+  --color-amber: #F59E0B;
+  --color-amber-light: #FEF3C7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: white;
+  color: var(--color-black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+/* Body scroll-lock when modal open */
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* Selection */
+::selection {
+  background: var(--color-indigo-light);
+  color: var(--color-indigo-dark);
+}
+
+/* Focus ring (accessibility) */
+:focus-visible {
+  outline: 2px solid var(--color-indigo);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Mobile-first viewport baseline */
+@media (max-width: 640px) {
+  html {
+    font-size: 15px;
+  }
+}
